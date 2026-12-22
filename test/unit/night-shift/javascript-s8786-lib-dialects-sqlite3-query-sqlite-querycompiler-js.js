@@ -7,7 +7,7 @@ describe('sqlite3 columnInfo maxLength parsing', () => {
   it('parses long type strings without catastrophic backtracking', () => {
     const instance = knex({ client: 'sqlite3', useNullAsDefault: true });
     const query = instance('t').columnInfo().toSQL();
-    const type = 'x'.repeat(30000) + '(' + '1'.repeat(30000);
+    const type = 'x'.repeat(50000) + '(' + '1'.repeat(50000);
 
     const start = Date.now();
     const result = query.output([
